@@ -1,0 +1,29 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Identifiants </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Login" class="form-label"> Login </label>
+                <input type="text" name="Login" id="Login" maxlength="20" class="form-control" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label for="Pswd" class="form-label"> Mot de passe </label>
+                <input type="password" name="Pswd" id="Pswd" maxlength="20" class="form-control" required>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+    </form>
+{% endblock %}

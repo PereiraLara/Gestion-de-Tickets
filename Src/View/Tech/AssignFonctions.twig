@@ -1,0 +1,58 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if FokAssign  %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - Affectations mises à jour - </p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <div class="d-flex justify-content-center">
+        <form method="get" class="container" style="max-width: 500px;" id="TechSelectForm">
+            <div class="mb-3">
+                <label for="Pk" class="form-label"> Tech *</label>
+                <select name="Pk" id="Pk" class="form-select" onchange="document.getElementById('TechSelectForm').submit()">
+                    <option value=""> -- Choisir un tech -- </option>
+                    {% for CurrentTech in TTechTwig %}
+                        {% if CurrentTech.get_Actif() %}
+                        <option value="{{ CurrentTech.get_Pk() }}" {% if pTechTwig and CurrentTech.get_Pk() == pTechTwig.get_Pk() %}selected{% endif %}>{{ CurrentTech.get_Nom() }} {{ CurrentTech.get_Pren() }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <form method="post" class="container" style="max-width: 500px;">
+            {% if pTechTwig %}
+                <fieldset>
+                    <legend> Affectation fonctions : {{ pTechTwig.get_Nom() }} </legend>
+                    <br>
+                    {% for CurrentFonctions in TFonctionsTwig %}
+                            <div class="form-check mb-2">
+                                <input type="checkbox" name="Fonctions[]" id="Fonctions{{ CurrentFonctions.get_Pk() }}"
+                                       value="{{ CurrentFonctions.get_Pk() }}" class="form-check-input"
+                                       {% if CurrentFonctions.get_Pk() in TAssignedFonctionsPks %}checked{% endif %}>
+                                <label for="Fonctions{{ CurrentFonctions.get_Pk() }}" class="form-check-label">
+                                    {{ CurrentFonctions.get_Descr() }} Niveau: {{ CurrentFonctions.get_Niveau() }}
+                                </label>
+                            </div>
+                    {% endfor %}
+                </fieldset>
+
+                <br>
+                <input type="submit" name="Valider" value="Valider" class="btn btn-primary mb-3">
+            {% endif %}
+            <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listTech'">
+        </form>
+    </div>
+{% endblock %}

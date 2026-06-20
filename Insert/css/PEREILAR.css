@@ -1,0 +1,54 @@
+
+.nav-link:hover { background: #fff3cd !important; }
+
+.navbar .nav-link.active {
+    background: #ffda6a !important;
+    position: relative;
+}
+
+.standardButton {
+    border: 1px solid #1a1d20 !important;
+    border-radius: 15px !important;
+    width: 150px !important;
+    padding: 4px 0;
+    background-color: #ece1be !important;
+    color: #1a1d20;
+    transition: background-color 0.15s ease-in-out;
+}
+.standardButton:hover {
+    background-color: #ffda6a !important;
+}
+
+/* Color variants */
+.standardButton.btn-detail { background-color: #cfe2ff !important; }
+.standardButton.btn-detail:hover { background-color: #9ec5fe !important; }
+
+.standardButton.btn-edit { background-color: #fff3cd !important; }
+.standardButton.btn-edit:hover { background-color: #ffe69c !important; }
+
+.standardButton.btn-delete { background-color: #f8d7da !important; }
+.standardButton.btn-delete:hover { background-color: #f1aeb5 !important; }
+
+.standardButton.btn-create { background-color: #d1e7dd !important; }
+.standardButton.btn-create:hover { background-color: #a3cfbb !important; }
+
+.standardButton.btn-assign { background-color: #e2d9f3 !important; }
+.standardButton.btn-assign:hover { background-color: #c5b3e6 !important; }
+
+.btn-assign-light {
+    background-color: #e2d9f3 !important;
+    border-color: #c5b3e6 !important;
+    color: #1a1d20 !important;
+}
+.btn-assign-light:hover {
+    background-color: #c5b3e6 !important;
+    border-color: #b39ddb !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .standardButton {
+        width: 100% !important;
+        margin-bottom: 4px;
+    }
+}

@@ -1,0 +1,41 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if FokCreate %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - Technicien créé - </p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Nouveau Technicien </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Nom" class="form-label"> Nom *</label>
+                <input type="text" name="Nom" id="Nom" maxlength="20" class="form-control" required autofocus
+                       onmouseover="F_Bcol(this, '')" onmouseleave="F_Bcol(this, '')">
+            </div>
+            <div class="mb-3">
+                <label for="Pren" class="form-label"> Prenom *</label>
+                <input type="text" name="Pren" id="Pren" maxlength="20" class="form-control" required
+                       onfocus="F_Bcol(this, '')" onfocusout="F_Bcol(this, '')">
+            </div>
+            <div class="mb-3">
+                <label for="Email" class="form-label"> Email *</label>
+                <input type="Email" name="Email" id="Email" class="form-control" required>
+            </div>
+        </fieldset>
+        <br>
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listTech'">
+    </form>
+
+{% endblock %}

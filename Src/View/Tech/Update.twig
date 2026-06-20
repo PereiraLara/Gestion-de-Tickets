@@ -1,0 +1,47 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Modification tech : {{ pTechTwig.get_Nom() }} </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Nom" class="form-label"> Nom *</label>
+                <input type="text" name="Nom" id="Nom" maxlength="20" class="form-control" required
+                       value="{{ pTechTwig.get_Nom() }}"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Pren" class="form-label"> Prenom *</label>
+                <input type="text" name="Pren" id="Pren" maxlength="20" class="form-control" required
+                       value="{{ pTechTwig.get_Pren() }}"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Email" class="form-label"> Email *</label>
+                <input type="email" name="Email" id="Email" class="form-control" required
+                       value="{{ pTechTwig.get_Email() }}"
+                >
+            </div>
+            <div class="mb-3" {% if pTechTwig is not defined or pTechTwig.get_Actif() %} style="display:none" {% endif %}>
+                <input type="checkbox" name="Actif" id="Actif" class="form-check-input"
+                    {% if pTechTwig.get_Actif() %} checked {% endif %}
+                >
+                <label for="Actif" class="form-label"> Actif ? </label>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Annuler" class="btn btn-secondary mb-3" onclick="window.location.href='listTech'">
+    </form>
+
+{% endblock %}

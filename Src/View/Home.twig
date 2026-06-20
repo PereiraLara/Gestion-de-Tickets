@@ -1,0 +1,46 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+    <h2 class="text-center">Statistiques actuelles</h2>
+    <br>
+    <div class="d-flex justify-content-center">
+        <div class="row g-3 text-center" style="max-width: 700px; width: 100%;">
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body"
+                         onclick="window.location.href='listTech'"
+                         style="cursor: pointer"
+                         onmouseover="this.style.backgroundColor='#e9ecef'" onmouseout="this.style.backgroundColor=''"
+                    >
+                        <h2 class="card-title display-5 fw-bold text-primary">{{ NbTech }}</h2>
+                        <p class="card-text text-muted"> Techniciens </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body"
+                         onclick="window.location.href='listJob'"
+                         style="cursor: pointer"
+                         onmouseover="this.style.backgroundColor='#e9ecef'" onmouseout="this.style.backgroundColor=''"
+                    >
+                        <h2 class="card-title display-5 fw-bold text-primary">{{ NbJob }}</h2>
+                        <p class="card-text text-muted"> Tickets </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body"
+                         onclick="window.location.href='listProjet'"
+                         style="cursor: pointer"
+                         onmouseover="this.style.backgroundColor='#e9ecef'" onmouseout="this.style.backgroundColor=''"
+                    >
+                        <h2 class="card-title display-5 fw-bold text-primary">{{ NbProjet }}</h2>
+                        <p class="card-text text-muted"> Projets </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

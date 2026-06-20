@@ -1,0 +1,26 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+
+    {% if NbUpdate is defined %}
+        <p class="text-center"> - Enregistrement mis à jour - </p>
+    {% endif %}
+
+    <div class="d-flex justify-content-center">
+
+        <table class="table table-striped" style="max-width: 500px;">
+            <tr>
+                <th> Description </th>
+                <td> {{ pFonctionsTwig.get_Descr() }} </td>
+            </tr>
+            <tr>
+                <th> Niveau </th>
+                <td> {{ pFonctionsTwig.get_Niveau() }} </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listFonctions'">
+    </div>
+{% endblock %}

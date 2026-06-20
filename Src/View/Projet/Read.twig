@@ -1,0 +1,42 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+
+    <div class="container" style="max-width: 500px;">
+        {% if NbUpdate is defined %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - Enregistrement mis à jour -  </p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-center">
+
+        <table class="table table-striped" style="max-width: 500px;">
+            <tr>
+                <th> Identifiant </th>
+                <td> {{ pProjetTwig.get_Ident() }} </td>
+            </tr>
+            <tr>
+                <th> Description </th>
+                <td> {{ pProjetTwig.get_Descr() }} </td>
+            </tr>
+            <tr>
+                <th> Date Début </th>
+                <td> {{ pProjetTwig.get_Dstart() }} </td>
+            </tr>
+            <tr>
+                <th> Date Clôture Estimée </th>
+                <td> {{ pProjetTwig.get_DClotEst() }} </td>
+            </tr>
+            <tr>
+                <th> Budget </th>
+                <td> {{ pProjetTwig.get_Budget() }} € </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listProjet'">
+    </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+
+    {% if ErrorMess %}
+        <div class="container" style="max-width: 500px;">
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        </div>
+    {% endif %}
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Modification fonction : {{ pFonctionsTwig.get_Descr() }} </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Descr" class="form-label"> Description * </label>
+                <input type="text" name="Descr" id="Descr" maxlength="20" class="form-control" required
+                       value="{{ pFonctionsTwig.get_Descr() }}"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Niveau" class="form-label"> Niveau * </label>
+                <select name="Niveau" id="Niveau" class="form-select" required>
+                    <option value="1" {% if pFonctionsTwig.get_Niveau() == 1 %}selected{% endif %}>1 - Directeur</option>
+                    <option value="2" {% if pFonctionsTwig.get_Niveau() == 2 %}selected{% endif %}>2 - Superviseur</option>
+                    <option value="3" {% if pFonctionsTwig.get_Niveau() == 3 %}selected{% endif %}>3 - Responsable</option>
+                    <option value="4" {% if pFonctionsTwig.get_Niveau() == 4 %}selected{% endif %}>4 - Employé/Ouvrier</option>
+                </select>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Annuler" class="btn btn-secondary mb-3" onclick="window.location.href='listFonctions'">
+    </form>
+{% endblock %}

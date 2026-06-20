@@ -1,0 +1,67 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <button type="button" class="standardButton btn-create" onclick="window.location.href='createJob'">Créer</button>
+    <button type="button" class="standardButton btn-assign w-150px" onclick="window.location.href='assignTech'">Affectations</button>
+
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if NbDelete is defined %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                - {{ NbDelete }} enregistrement supprimé -
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+            <tr>
+                <th> Titre </th>
+                <th class="d-none d-md-table-cell"> Titre Parent </th>
+                <th> Projet </th>
+                <th class="d-none d-md-table-cell"> Description </th>
+                <th> Statut </th>
+                <th class="d-none d-md-table-cell"> Priorité </th>
+                <th> Date début </th>
+                <th class="d-none d-md-table-cell"> Échéance </th>
+                <th> Clôture </th>
+                <th class="text-center"> Actions </th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for CurrentJob in TJobTwig %}
+                <tr onclick="window.location.href='readJob?Pk={{ CurrentJob.get_Pk() }}'" style="cursor: pointer;">
+                    <td> {{ CurrentJob.get_Titre() }} </td>
+                    <td class="d-none d-md-table-cell">
+                        {% for Job in TJobTwig %}
+                            {% if Job.get_Pk() == CurrentJob.get_Parent() %}{{ Job.get_Titre() }}{% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% for Projet in TProjetTwig %}
+                            {% if Projet.get_Pk() == CurrentJob.get_Fk_Projet() %}{{ Projet.get_Ident() }}{% endif %}
+                        {% endfor %}
+                    </td>
+                    <td class="d-none d-md-table-cell"> {{ CurrentJob.get_Descr() }} </td>
+                    <td> {{ CurrentJob.get_Statut() }} </td>
+                    <td class="d-none d-md-table-cell text-center"> {{ CurrentJob.get_Prior() }} </td>
+                    <td> {{ CurrentJob.get_Dstart() }} </td>
+                    <td class="d-none d-md-table-cell"> {{ CurrentJob.get_Dech() }} </td>
+                    <td> {{ CurrentJob.get_DClot() }} </td>
+                    <td>
+                        <div class="d-flex flex-column flex-md-row gap-1 justify-content-center">
+                            <button type="button" class="standardButton btn-edit" onclick="event.stopPropagation(); window.location.href='updateJob?Pk={{ CurrentJob.get_Pk() }}'">Modifier</button>
+                            <button type="button" class="standardButton btn-delete" onclick="event.stopPropagation(); window.location.href='deleteJob?Pk={{ CurrentJob.get_Pk() }}'">Supprimer</button>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

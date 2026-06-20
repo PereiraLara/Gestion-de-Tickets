@@ -1,0 +1,52 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if FokAssign  %}
+            <div class="alert alert-success py-1 px-2 small text-center" role="alert">
+                Affectations mises à jour
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <div class="d-flex justify-content-center">
+        <form method="get" class="container" style="max-width: 500px;" id="JobSelectForm">
+            <div class="mb-3">
+                <label for="Pk" class="form-label"> Ticket *</label>
+                <select name="Pk" id="Pk" class="form-select" onchange="document.getElementById('JobSelectForm').submit()">
+                    <option value=""> -- Choisir un ticket -- </option>
+                    {% for CurrentJob in TJobTwig %}
+                        <option value="{{ CurrentJob.get_Pk() }}" {% if pJobTwig and CurrentJob.get_Pk() == pJobTwig.get_Pk() %}selected{% endif %}>{{ CurrentJob.get_Titre() }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+
+        <div class="d-flex justify-content-center">
+            <form method="post" class="container" style="max-width: 500px;">
+                {% if pJobTwig %}
+                <fieldset>
+                    <legend> Affectation techniciens : {{ pJobTwig.get_Titre() }} </legend>
+                    <br>
+                    {% for CurrentTech in TTechTwig %}
+                        {% if CurrentTech.get_Actif() %}
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="Techs[]" id="Tech{{ CurrentTech.get_Pk() }}"
+                                   value="{{ CurrentTech.get_Pk() }}" class="form-check-input"
+                                   {% if CurrentTech.get_Pk() in TAssignedTechPks %}checked{% endif %}>
+                            <label for="Tech{{ CurrentTech.get_Pk() }}" class="form-check-label">
+                                    {{ CurrentTech.get_Nom() }} {{ CurrentTech.get_Pren() }}
+                            </label>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </fieldset>
+
+                <br>
+                <input type="submit" name="Valider" value="Valider" class="btn btn-primary mb-3">
+                {% endif %}
+                <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listJob'">
+            </form>
+        </div>
+{% endblock %}

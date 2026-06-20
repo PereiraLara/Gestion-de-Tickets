@@ -1,0 +1,41 @@
+{% extends "Base.twig" %}
+{% block content %}
+<br><br>
+    <div class="container" style="max-width: 500px;">
+    {% if ErrorMess %}
+        <div class="alert alert-danger py-1 px-2 small" role="alert">
+            {{ ErrorMess }}
+        </div>
+    {% endif %}
+    {% if FokCreate %}
+        <div class="alert alert-success py-1 px-2 small" role="alert">
+            Fonction créé
+        </div>
+    {% endif %}
+    </div>
+
+
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Nouvelle Fonction </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Descr" class="form-label"> Description * </label>
+                <input type="text" name="Descr" id="Descr" maxlength="20" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="Niveau" class="form-label"> Niveau * </label>
+                <select name="Niveau" id="Niveau" class="form-select" required>
+                    <option value="1" selected>1 - Directeur</option>
+                    <option value="2">2 - Superviseur</option>
+                    <option value="3">3 - Responsable</option>
+                    <option value="4">4 - Enployé/Ouvrier</option>
+                </select>
+            </div>
+        </fieldset>
+        <br>
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listFonctions'">
+     </form>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if FokCreate %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                Ticket créé
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Nouveau Ticket </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Titre" class="form-label"> Titre *</label>
+                <input type="text" name="Titre" id="Titre" maxlength="20" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="Fk_Projet" class="form-label"> Projet *</label>
+                <select name="Fk_Projet" id="Fk_Projet" class="form-select" required>
+                    <option value="" disabled selected>-- Choisir un projet --</option>
+                    {% for CurrentProjet in TProjetTwig %}
+                        {% if CurrentProjet.get_DClotEst() > "now"|date("Y-m-d") %}
+                            <option value="{{ CurrentProjet.get_Pk() }}">{{ CurrentProjet.get_Ident() }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Parent" class="form-label"> Job parent </label>
+                <select name="Parent" id="Parent" class="form-select">
+                    <option value=""> -- Aucun (job racine) -- </option>
+                    {% for CurrentJob in TJobTwig %}
+                        <option value="{{ CurrentJob.get_Pk() }}">{{ CurrentJob.get_Titre() }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Descr" class="form-label"> Description  </label>
+                <input type="text" name="Descr" id="Descr" maxlength="20" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="Statut" class="form-label"> Statut *</label>
+                <select name="Statut" id="Statut" class="form-select" required
+                        onchange="F_OnStatutChange(this.value)"
+                >
+                    <option value="ouvert" selected>Ouvert</option>
+                    <option value="en_attente">En attente</option>
+                    <option value="resolu">Résolu</option>
+                    <option value="annule">Annulé</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Prior" class="form-label"> Priorité * </label>
+                <select name="Prior" id="Prior" class="form-select" required>
+                    <option value="1" selected>1 - Urgente</option>
+                    <option value="2">2 - Haute</option>
+                    <option value="3">3 - Normale</option>
+                    <option value="4">4 - Basse</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Dstart" class="form-label"> Date Début *</label>
+                <input type="date" name="Dstart" id="Dstart" class="form-control" required
+                       onchange="F_OnDstartChange(this.value)"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Dech" class="form-label"> Date d'échéance * </label>
+                <input type="date" name="Dech" id="Dech" class="form-control" required
+                       onchange="F_UpdateDstartMax()"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="DClot" class="form-label"> Date Clôture </label>
+                <input type="date" name="DClot" id="DClot" class="form-control"
+                       onchange="F_UpdateDstartMax()"
+                >
+            </div>
+        </fieldset>
+        <br>
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listJob'">
+    </form>
+
+    <script>
+        // check et limite dates dans inputs au changement d'un input
+        function F_OnDstartChange(Dstart) {
+            document.getElementById('Dech').min  = Dstart;
+            document.getElementById('DClot').min = Dstart;
+        }
+
+        // check et limite dates dans inputs au changement d'un input
+        function F_UpdateDstartMax() {
+            const Dech  = document.getElementById('Dech').value;
+            const DClot = document.getElementById('DClot').value;
+            const TDates = [Dech, DClot].filter(d => d !== '');
+
+            if (TDates.length > 0)
+                document.getElementById('Dstart').max = TDates.reduce((a, b) => a < b ? a : b);
+            else
+                document.getElementById('Dstart').removeAttribute('max');
+        }
+
+        // au changement du statut en resolu/annule, date de cloture deviens exigee
+        function F_OnStatutChange(Statut) {
+            const DClot = document.getElementById('DClot');
+            const DClotLabel = document.querySelector('label[for="DClot"]');
+            if (Statut === 'resolu' || Statut === 'annule') {
+                DClot.required = true;
+                DClotLabel.textContent = ' Date Clôture *';
+            } else {
+                DClot.required = false;
+                DClot.removeAttribute('required');
+                DClotLabel.textContent = ' Date Clôture';
+            }
+        }
+    </script>
+
+{% endblock %}

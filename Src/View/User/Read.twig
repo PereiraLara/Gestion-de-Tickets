@@ -1,0 +1,39 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if NbUpdate is defined %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - {{ NbUpdate }} enregistrement mis à jour - </p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <div class="d-flex justify-content-center">
+        <table class="table table-striped" style="max-width: 500px;">
+            <tr>
+                <th> Login </th>
+                <td> {{ pUserTwig.get_Login() }} </td>
+            </tr>
+            <tr>
+                <th> Statut </th>
+                <td> {{ pUserTwig.get_Statut() }} </td>
+            </tr>
+            <tr>
+                <th> Actif </th>
+                <td>
+                    {% if pUserTwig.get_Actif() %}
+                        <span class="badge text-bg-success">Oui</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Non</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listUser'">
+    </div>
+{% endblock %}

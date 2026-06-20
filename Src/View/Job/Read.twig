@@ -1,0 +1,65 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+    <div class="container" style="max-width: 500px;">
+        {% if NbUpdate is defined %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - Enregistrement mis à jour - </p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <table class="table table-striped" style="max-width: 500px;">
+            <tr>
+                <th> Titre </th>
+                <td> {{ pJobTwig.get_Titre() }} </td>
+            </tr>
+            <tr>
+                <th> Description </th>
+                <td> {{ pJobTwig.get_Descr() }} </td>
+            </tr>
+            <tr>
+                <th> Statut </th>
+                <td> {{ pJobTwig.get_Statut() }} </td>
+            </tr>
+            <tr>
+                <th> Priorité </th>
+                <td> {{ pJobTwig.get_Prior() }} </td>
+            </tr>
+            <tr>
+                <th> Date Début </th>
+                <td> {{ pJobTwig.get_Dstart() }} </td>
+            </tr>
+            <tr>
+                <th> Date d'échéance </th>
+                <td> {{ pJobTwig.get_Dech() }} </td>
+            </tr>
+            <tr>
+                <th> Date Clôture </th>
+                <td> {{ pJobTwig.get_DClot() }} </td>
+            </tr>
+            <tr>
+                <th> Projet </th>
+                <td>
+                    {% for CurrentProjet in TProjetTwig %}
+                        {% if CurrentProjet.get_Pk() == pJobTwig.get_Fk_Projet() %}{{ CurrentProjet.get_Ident() }}{% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+            <tr>
+                <th> Job parent </th>
+                <td>
+                    {% for CurrentJob in TJobTwig %}
+                        {% if CurrentJob.get_Pk() == pJobTwig.get_Parent() %}{{ CurrentJob.get_Titre() }}{% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listJob'">
+        <input type="button" value="Techniciens" class="btn btn-assign-light mb-3 mx-2" onclick="window.location.href='listTechJob?Pk={{ pJobTwig.get_Pk() }}'">
+    </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br><br>
+    <h4 class="text-center">{{ pJobTwig.get_Titre() }}</h4>
+    <br>
+    <div class="d-flex justify-content-center">
+        <table class="table table-striped" style="max-width: 500px;">
+            <thead>
+            <tr>
+                <th> Nom </th>
+                <th> Prénom </th>
+            </tr>
+            </thead>
+            <tbody>
+            {% set FhasAssigned = false %}
+            {% for CurrentTech in TTechTwig %}
+                {% if CurrentTech.get_Pk() in TAssignedTechPks %}
+                    {% set FhasAssigned = true %}
+                    <tr>
+                        <td> {{ CurrentTech.get_Nom() }} </td>
+                        <td> {{ CurrentTech.get_Pren() }} </td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+            {% if not FhasAssigned %}
+                <tr>
+                    <td colspan="2" class="text-center text-muted"> Aucun technicien assigné </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='readJob?Pk={{ pJobTwig.get_Pk() }}'">
+    </div>
+{% endblock %}

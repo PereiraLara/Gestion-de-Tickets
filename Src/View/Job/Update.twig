@@ -1,0 +1,136 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+    </div>
+    <br>
+    <form method="post" class="container" style="max-width: 500px;">
+        <fieldset>
+            <legend> Modification Ticket : {{ pJobTwig.get_Titre() }} </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Titre" class="form-label"> Titre </label>
+                <input type="text" name="Titre" id="Titre" maxlength="20" class="form-control" required
+                       value="{{ pJobTwig.get_Titre() }}"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Fk_Projet" class="form-label"> Projet * </label>
+                <select name="Fk_Projet" id="Fk_Projet" class="form-select" required>
+                    {% for CurrentProjet in TProjetTwig %}
+                        {% if CurrentProjet.get_DClotEst() > "now"|date("Y-m-d") %}
+                            <option value="{{ CurrentProjet.get_Pk() }}" {% if CurrentProjet.get_Pk() == pJobTwig.get_Fk_Projet() %}selected{% endif %}>{{ CurrentProjet.get_Ident() }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Parent" class="form-label"> Job parent </label>
+                <select name="Parent" id="Parent" class="form-select">
+                    <option value="" {% if pJobTwig.get_Parent() is null %}selected{% endif %}> -- Aucun (job racine) -- </option>
+                    {% for CurrentJob in TJobTwig %}
+                        {% if CurrentJob.get_Pk() != pJobTwig.get_Pk() %}
+                            <option value="{{ CurrentJob.get_Pk() }}" {% if CurrentJob.get_Pk() == pJobTwig.get_Parent() %}selected{% endif %}>{{ CurrentJob.get_Titre() }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Descr" class="form-label"> Description </label>
+                <input type="text" name="Descr" id="Descr" maxlength="20" class="form-control"
+                       value="{{ pJobTwig.get_Descr() }}"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Statut" class="form-label"> Statut *</label>
+                <select name="Statut" id="Statut" class="form-select" required
+                        onchange="F_OnStatutChange(this.value)"
+                >
+                    <option value="ouvert" {% if pJobTwig.get_Statut() == 'ouvert' %}selected{% endif %}>Ouvert</option>
+                    <option value="en_attente" {% if pJobTwig.get_Statut() == 'en_attente' %}selected{% endif %}>En attente</option>
+                    <option value="resolu" {% if pJobTwig.get_Statut() == 'resolu' %}selected{% endif %}>Résolu</option>
+                    <option value="annule" {% if pJobTwig.get_Statut() == 'annule' %}selected{% endif %}>Annulé</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Prior" class="form-label"> Priorité *</label>
+                <select name="Prior" id="Prior" class="form-select" required>
+                    <option value="1" {% if pJobTwig.get_Prior() == 1 %}selected{% endif %}>1 - Urgente</option>
+                    <option value="2" {% if pJobTwig.get_Prior() == 2 %}selected{% endif %}>2 - Haute</option>
+                    <option value="3" {% if pJobTwig.get_Prior() == 3 %}selected{% endif %}>3 - Normale</option>
+                    <option value="4" {% if pJobTwig.get_Prior() == 4 %}selected{% endif %}>4 - Basse</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="Dstart" class="form-label"> Date Début * </label>
+                <input type="date" name="Dstart" id="Dstart" class="form-control" required
+                       value="{{ pJobTwig.get_Dstart() }}"
+                       onchange="F_OnDstartChange(this.value)"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="Dech" class="form-label"> Date d'échéance * </label>
+                <input type="date" name="Dech" id="Dech" class="form-control" required
+                       value="{{ pJobTwig.get_Dech() }}"
+                       onchange="F_UpdateDstartMax()"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="DClot" class="form-label"> Date Clôture </label>
+                <input type="date" name="DClot" id="DClot" class="form-control"
+                       value="{{ pJobTwig.get_DClot() }}"
+                       onchange="F_UpdateDstartMax()"
+                >
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Annuler" class="btn btn-secondary mb-3" onclick="window.location.href='listJob'">
+    </form>
+
+    <script>
+        // check et limite dates dans inputs au changement d'un input
+        function F_OnDstartChange(Dstart) {
+            document.getElementById('Dech').min  = Dstart;
+            document.getElementById('DClot').min = Dstart;
+        }
+
+        // check et limite dates dans inputs au changement d'un input
+        function F_UpdateDstartMax() {
+            const Dech  = document.getElementById('Dech').value;
+            const DClot = document.getElementById('DClot').value;
+            const TDates = [Dech, DClot].filter(d => d !== '');
+
+            if (TDates.length > 0)
+                document.getElementById('Dstart').max = TDates.reduce((a, b) => a < b ? a : b);
+            else
+                document.getElementById('Dstart').removeAttribute('max');
+        }
+
+        // au changement du statut en resolu/annule, date de cloture deviens exigee
+        function F_OnStatutChange(Statut) {
+            const DClot = document.getElementById('DClot');
+            const DClotLabel = document.querySelector('label[for="DClot"]');
+            if (Statut === 'resolu' || Statut === 'annule') {
+                DClot.required = true;
+                DClotLabel.textContent = ' Date Clôture *';
+            } else {
+                DClot.required = false;
+                DClot.removeAttribute('required');
+                DClotLabel.textContent = ' Date Clôture';
+            }
+        }
+
+        // au chargement de page les 3 fonctions precedantes sont lances afin d'etre actives sans devoir attendre un input user
+        document.addEventListener('DOMContentLoaded', function() {
+            F_UpdateDstartMax();
+            F_OnDstartChange(document.getElementById('Dstart').value);
+            F_OnStatutChange(document.getElementById('Statut').value);
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if FokCreate %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - Utilisateur créé - </p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <form method="post" class="container" style="max-width: 500px;" onsubmit="return F_CheckPswdC(this)">
+        <fieldset>
+            <legend> Nouveau Utilisateur </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Login" class="form-label"> Login *</label>
+                <input type="text" name="Login" id="Login" maxlength="20" class="form-control" required autofocus
+                       autocomplete="off"
+                       onmouseover="F_Bcol(this, ' ')" onmouseleave="F_Bcol(this, '')">
+            </div>
+            <div class="mb-3">
+                <label for="Pswd" class="form-label"> Password *</label>
+                <input type="password" name="Pswd" id="Pswd" maxlength="20" class="form-control" required
+                       autocomplete="new-password"
+                >
+            </div>
+            <div class="mb-3">
+                <label for="PswdC" class="form-label"> Password Confirmation *</label>
+                <input type="password" name="PswdC" id="PswdC" maxlength="20" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="Statut" class="form-label"> Statut *</label>
+                <select class="form-select" name="Statut" id="Statut" required>
+                    <option value="admin">Administrateur</option>
+                    <option value="user" selected>Utilisateur</option>
+                </select>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="Actif" id="Actif" class="form-check-input" checked>
+                <label for="Actif" class="form-check-label"> Actif ? </label>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Valider" class="btn btn-primary mb-3">
+        <input type="button" value="Retour" class="btn btn-secondary mb-3" onclick="window.location.href='listUser'">
+    </form>
+{% endblock %}

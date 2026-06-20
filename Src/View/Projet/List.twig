@@ -1,0 +1,46 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <button type="button" class="standardButton btn-create" onclick="window.location.href='createProjet'">Créer</button>
+
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+        {% if  NbDelete is defined %}
+            <div class="alert alert-success py-1 px-2 small" role="alert">
+                <p> - {{ NbDelete }} enregistrement supprimé - </p>
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+        <tr>
+            <th> Identifiant </th>
+            <th> Date début </th>
+            <th> Date clôture </th>
+            <th> Budget </th>
+            <th class="text-center"> Actions </th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for CurrentProjet in TProjetTwig %}
+            <tr onclick="window.location.href='readProjet?Pk={{ CurrentProjet.get_Pk() }}'" style="cursor: pointer;">
+                <td> {{ CurrentProjet.get_Ident() }} </td>
+                <td> {{ CurrentProjet.get_Dstart() }} </td>
+                <td> {{ CurrentProjet.get_DClotEst() }} </td>
+                <td> {{ CurrentProjet.get_Budget() }} € </td>
+                <td class="text-center">
+                    <button type="button" class="standardButton btn-edit" onclick="event.stopPropagation(); window.location.href='updateProjet?Pk={{ CurrentProjet.get_Pk() }}'">Modifier</button>
+                    <button type="button" class="standardButton btn-delete" onclick="event.stopPropagation(); window.location.href='deleteProjet?Pk={{ CurrentProjet.get_Pk() }}'">Supprimer</button>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

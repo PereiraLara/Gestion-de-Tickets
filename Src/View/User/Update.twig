@@ -1,0 +1,30 @@
+{% extends "Base.twig" %}
+{% block content %}
+    <br>
+    <div class="container" style="max-width: 500px;">
+        {% if ErrorMess %}
+            <div class="alert alert-danger py-1 px-2 small" role="alert">
+                {{ ErrorMess }}
+            </div>
+        {% endif %}
+    </div>
+    <br>
+
+    <form method="post" class="container" style="max-width: 500px;" onsubmit="return F_CheckPswdC(this)">
+        <fieldset>
+            <legend> Modification de l'utilisateur {{ pUserTwig.get_Login() }} </legend>
+            <br>
+            <div class="mb-3">
+                <label for="Pswd" class="form-label"> Nouveau mot de passe *</label>
+                <input type="password" name="Pswd" id="Pswd" maxlength="20" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="PswdC" class="form-label"> Confirmation * </label>
+                <input type="password" name="PswdC" id="PswdC" maxlength="20" class="form-control" required>
+            </div>
+        </fieldset>
+
+        <input type="submit" value="Modifier" class="btn btn-primary mb-3">
+        <input type="button" value="Annuler" class="btn btn-secondary mb-3" onclick="window.location.href='listUser'">
+    </form>
+{% endblock %}

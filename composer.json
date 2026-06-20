@@ -1,0 +1,15 @@
+{
+  "minimum-stability": "stable",
+  "autoload":
+  {
+    "psr-4":
+    {
+      "PEREILAR\\": "Src/"
+    }
+  },
+  "require-dev":
+  {
+    "twig/twig": "v3.24.0",
+    "ext-pdo": "*"
+  }
+}
